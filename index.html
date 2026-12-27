@@ -726,6 +726,9 @@
     .pt-0\.5 { padding-top: 0.125rem; }
     .pt-1\.5 { padding-top: 0.375rem; }
     .pt-2\.5 { padding-top: 0.625rem; }
+    .mr-1\.5 { margin-right: 0.375rem; }
+    .items-baseline { align-items: baseline; }
+    @media (min-width: 640px) { .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
     .rounded-sm { border-radius: 0.25rem; }
     .rounded-xl { border-radius: 0.75rem; }
     .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
@@ -1130,13 +1133,99 @@
               <button id="addWater500" class="px-3.5 min-h-[36px] rounded-full btn-subtle text-xs font-medium shrink-0 whitespace-nowrap">+500ml</button>
               <button id="clearWaterBtn" class="hidden px-2.5 min-h-[36px] rounded-full text-xs text-mut hover:text-clay whitespace-nowrap transition">Clear</button>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button data-sleep="Rested" class="sleep-chip px-3 min-h-[36px] rounded-full text-xs whitespace-nowrap transition">Rested</button>
-              <button data-sleep="Okay" class="sleep-chip px-3 min-h-[36px] rounded-full text-xs whitespace-nowrap transition">Okay</button>
-              <button data-sleep="Short" class="sleep-chip px-3 min-h-[36px] rounded-full text-xs whitespace-nowrap transition">Short</button>
+          </div>
+          <div class="pt-3 hairline-t space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="section-eyebrow">Sleep</span>
+              <div class="flex items-center gap-2">
+                <span id="sleepDurationBadge" class="font-medium text-sec tabular-nums">Not logged</span>
+                <button type="button" id="clearSleepBtn" class="hidden text-xs text-mut hover:text-clay transition">Clear</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="paper-soft rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium text-sec shrink-0">Slept</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <input type="time" id="sleepStartInput" aria-label="Sleep time" class="bg-transparent text-xs font-semibold text-right tabular-nums outline-none min-w-0" style="color:var(--text-primary);" />
+                  <button type="button" id="sleepStartNowBtn" class="px-2 py-1 rounded-full btn-subtle text-[10px] font-semibold shrink-0">Now</button>
+                </div>
+              </div>
+              <div class="paper-soft rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-medium text-sec shrink-0">Woke up</span>
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <input type="time" id="sleepEndInput" aria-label="Wake-up time" class="bg-transparent text-xs font-semibold text-right tabular-nums outline-none min-w-0" style="color:var(--text-primary);" />
+                  <button type="button" id="sleepEndNowBtn" class="px-2 py-1 rounded-full btn-subtle text-[10px] font-semibold shrink-0">Now</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- OPTIONAL MODULE CARD: Protein & Calories (No targets — just running totals) -->
+      <div id="todayNutritionCard" class="hidden paper-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="section-eyebrow">Nutrition</p>
+            <h3 class="text-base font-semibold mt-0.5">Protein &amp; Calories</h3>
+          </div>
+          <button type="button" id="clearNutritionBtn" class="hidden text-xs text-mut hover:text-clay transition">Clear</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="paper-soft rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xs font-medium text-sec">Protein</span>
+              <span id="todayProteinTotal" class="font-editorial text-2xl font-medium text-sage tabular-nums">0g</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-add-protein="15" class="px-2.5 min-h-[30px] rounded-full btn-subtle text-[11px] font-semibold">+15g</button>
+              <button type="button" data-add-protein="25" class="px-2.5 min-h-[30px] rounded-full btn-subtle text-[11px] font-semibold">+25g</button>
+              <button type="button" data-add-protein="30" class="px-2.5 min-h-[30px] rounded-full btn-subtle text-[11px] font-semibold">+30g</button>
+            </div>
+            <div class="flex gap-1.5">
+              <input type="number" id="customProteinInput" min="1" max="500" inputmode="numeric" placeholder="Add g…" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl ios-input text-xs" />
+              <button type="button" id="addCustomProteinBtn" class="px-3 py-1.5 rounded-xl btn-primary text-xs font-semibold shrink-0">+</button>
+            </div>
+          </div>
+          <div class="paper-soft rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="text-xs font-medium text-sec">Calories</span>
+              <span id="todayCaloriesTotal" class="font-editorial text-2xl font-medium text-accent tabular-nums">0 kcal</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-add-cal="200" class="px-2.5 min-h-[30px] rounded-full btn-subtle text-[11px] font-semibold">+200</button>
+              <button type="button" data-add-cal="500" class="px-2.5 min-h-[30px] rounded-full btn-subtle text-[11px] font-semibold">+500</button>
+            </div>
+            <div class="flex gap-1.5">
+              <input type="number" id="customCalInput" min="1" max="10000" inputmode="numeric" placeholder="Add kcal…" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl ios-input text-xs" />
+              <button type="button" id="addCustomCalBtn" class="px-3 py-1.5 rounded-xl btn-primary text-xs font-semibold shrink-0">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Goals on Today (Does NOT count toward Daily Ring) -->
+      <div id="todayGoalsCard" class="hidden paper-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="section-eyebrow">Active Goals</p>
+            <h3 class="text-base font-semibold mt-0.5">Books, Courses &amp; Milestones</h3>
+          </div>
+          <button type="button" id="todayManageGoalsBtn" class="text-xs text-mut hover:text-[color:var(--text-primary)] shrink-0">Manage →</button>
+        </div>
+        <div id="todayGoalsList" class="divide-y divide-[color:var(--border-hairline)]"></div>
+      </div>
+
+      <!-- Recorded Today Unified Feed (Everything logged for this date — zero ring impact) -->
+      <div id="todayRecordedCard" class="paper-card rounded-3xl p-5 sm:p-6 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="section-eyebrow">Daily Logbook</p>
+            <h3 id="todayRecordedTitle" class="text-base font-semibold mt-0.5">Recorded Today</h3>
+          </div>
+          <span id="todayRecordedCount" class="text-xs text-mut tabular-nums">0 items</span>
+        </div>
+        <div id="todayRecordedList" class="divide-y divide-[color:var(--border-hairline)]"></div>
       </div>
     </section>
 
@@ -1557,6 +1646,18 @@
           <button type="button" id="nextYearBtn" class="w-9 h-9 rounded-full btn-subtle flex items-center justify-center shrink-0" aria-label="Next year"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
         </div>
 
+        <!-- This Week at a Glance -->
+        <div id="lifeWeekGlanceCard" class="paper-card rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="section-eyebrow">Weekly Snapshot</p>
+              <h3 class="text-base font-semibold mt-0.5">This Week at a Glance</h3>
+            </div>
+            <span id="lifeWeekRangeLabel" class="text-[11px] text-mut tabular-nums"></span>
+          </div>
+          <div id="lifeWeekGlanceGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+        </div>
+
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="progressKpiGrid"></div>
 
         <div class="paper-card rounded-3xl p-5 sm:p-6 space-y-4">
@@ -1575,6 +1676,19 @@
           <div class="overflow-x-auto pb-2">
             <div id="lifeMapGrid" class="inline-grid grid-flow-col grid-rows-7 gap-1 min-w-max"></div>
           </div>
+        </div>
+
+        <!-- Sleep Trends (Last 7 Days) -->
+        <div id="lifeSleepChartCard" class="paper-card rounded-3xl p-5 sm:p-6 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-semibold">Sleep Trends (Last 7 Days)</h3>
+              <p id="lifeSleepSummarySub" class="text-xs text-sec mt-0.5">Log Slept &amp; Woke up times on Today or via Siri.</p>
+            </div>
+            <span id="lifeSleepAvgBadge" class="px-3 py-1 rounded-full paper-soft text-xs font-semibold text-accent tabular-nums shrink-0">—</span>
+          </div>
+          <div id="lifeSleepChartWrap" class="h-44"></div>
+          <p id="lifeSleepSplitLine" class="hidden text-[11px] text-sec pt-1 border-t border-[color:var(--border-subtle)]"></p>
         </div>
 
         <!-- OPTIONAL: Weekly Mood & Energy Chart -->
@@ -1769,7 +1883,8 @@
       moodEnergy: true,
       notebook: true,
       milestones: true,
-      trends: true
+      trends: true,
+      nutrition: true
     };
     const MOOD_LABELS = ['', 'Rough', 'Low', 'Okay', 'Good', 'Great'];
     const ENERGY_LABELS = ['', 'Drained', 'Low', 'Steady', 'High', 'Peak'];
@@ -1873,6 +1988,41 @@
     function todayIso() {
       const on = typeof state === 'undefined' || !state || state.settings?.lateNightCutoff !== false;
       return clampDate(getLogicalTodayIso(new Date(), 2, on));
+    }
+
+    function computeSleepMinutes(start, end) {
+      if (!start || !end) return 0;
+      const sm = /^(\d{2}):(\d{2})$/.exec(start);
+      const em = /^(\d{2}):(\d{2})$/.exec(end);
+      if (!sm || !em) return 0;
+      let a = Number(sm[1]) * 60 + Number(sm[2]);
+      let b = Number(em[1]) * 60 + Number(em[2]);
+      if (b <= a) b += 24 * 60;
+      const diff = b - a;
+      return (diff > 0 && diff <= 20 * 60) ? diff : 0;
+    }
+
+    function formatSleepDuration(mins) {
+      if (!mins || mins <= 0) return '';
+      const h = Math.floor(mins / 60), m = mins % 60;
+      return m ? `${h}h ${m}m` : `${h}h`;
+    }
+
+    function formatTime12h(hhmm) {
+      const m = /^(\d{2}):(\d{2})$/.exec(hhmm || '');
+      if (!m) return '';
+      let h = Number(m[1]), ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${m[2]} ${ap}`;
+    }
+
+    function formatSleepSummary(d) {
+      if (!d) return '—';
+      const mins = computeSleepMinutes(d.sleepStart, d.sleepEnd);
+      if (mins > 0) return `${formatTime12h(d.sleepStart)} → ${formatTime12h(d.sleepEnd)} (${formatSleepDuration(mins)})`;
+      if (d.sleepStart) return `Slept ${formatTime12h(d.sleepStart)}`;
+      if (d.sleepEnd) return `Woke ${formatTime12h(d.sleepEnd)}`;
+      return d.sleep || '—';
     }
 
     function formatIsoCompact(iso) {
@@ -2149,6 +2299,10 @@
       if (!d.habits) d.habits = {};
       if (typeof d.waterMl !== 'number' || !isFinite(d.waterMl)) d.waterMl = 0;
       if (typeof d.sleep !== 'string') d.sleep = '';
+      if (typeof d.sleepStart !== 'string') d.sleepStart = '';
+      if (typeof d.sleepEnd !== 'string') d.sleepEnd = '';
+      d.proteinG = Math.max(0, Math.round(Number(d.proteinG) || 0));
+      d.caloriesKcal = Math.max(0, Math.round(Number(d.caloriesKcal) || 0));
       if (!Array.isArray(d.priorities)) d.priorities = [];
       if (typeof d.focusMinutes !== 'number' || !isFinite(d.focusMinutes)) d.focusMinutes = 0;
       if (!d.morningDone || typeof d.morningDone !== 'object') d.morningDone = {};
@@ -2433,6 +2587,29 @@
         // Never log the opposite of what was said
         if (/\b(didn't|did not|don't|not|no|never|skip|skipped|undo|remove|delete|cancel)\b/.test(s)) return null;
 
+        // Protein & Calories (before Outside Food so "ate 500 calories" or "had 30g protein" parses cleanly)
+        if (/\b(protein)\b/.test(s)) {
+          m = s.match(/(\d+(?:\.\d+)?)\s*(?:grams?|gms?|g)?\s*(?:of\s+)?protein/) || s.match(/protein\s*(?:of\s+)?(\d+(?:\.\d+)?)\s*(?:grams?|gms?|g)?/);
+          n = m ? Math.round(parseFloat(m[1])) : 0;
+          if (n >= 1 && n <= 500) return { k: 'protein', g: n };
+        }
+        if (/\b(calories?|kcals?|cals?)\b/.test(s)) {
+          m = s.match(/(\d+(?:\.\d+)?)\s*(?:calories?|kcals?|cals?)/) || s.match(/(?:calories?|kcals?|cals?)\s*(?:of\s+)?(\d+(?:\.\d+)?)/);
+          n = m ? Math.round(parseFloat(m[1])) : 0;
+          if (n >= 10 && n <= 10000) return { k: 'calories', kcal: n };
+        }
+
+        // Supplements / Tablets: "took supplements", "took creatine", "took vitamin d", "tablets done"
+        if (/\b(supplements?|tablets?|vitamins?|creatine|omega|whey|magnesium|zinc|multivitamin|d3|b12)\b/.test(s) || /^took\s+/.test(s)) {
+          if (/\b(all\s+)?(supplements?|tablets?)\b/.test(s) && !/^took\s+(?:my\s+)?(?!supplements?|tablets?)[a-z]/.test(s)) {
+            return { k: 'supplement', name: 'all' };
+          }
+          m = s.match(/^(?:i\s+)?(?:took|had|taken|finished|done)\s+(?:my\s+)?(.+)$/) || s.match(/^(.+?)\s+(?:done|taken)$/);
+          var supName = (m ? m[1] : s).replace(/\b(tablet|tablets|supplement|supplements|pill|pills|today)\b/g, '').trim();
+          if (supName) return { k: 'supplement', name: supName.slice(0, 50) };
+          return { k: 'supplement', name: 'all' };
+        }
+
         // Outside food
         m = orig.match(/^(?:log )?(?:i )?(?:outside food|ate|ordered|food)\b[:,]?\s*(.+)$/i) || orig.match(/^(?:i )?had (.+? for (?:lunch|dinner|breakfast|snacks?).*)$/i);
         if (m) {
@@ -2463,7 +2640,51 @@
 
         if (/\bcat\b/.test(s)) return { k: 'cat' };
 
-        if (/\b(slept|sleep|rested)\b/.test(s)) {
+        function parseClock(rawH, rawM, ap, role) {
+          var h = parseInt(rawH, 10), mm = rawM ? parseInt(rawM, 10) : 0;
+          if (isNaN(h) || isNaN(mm) || h < 0 || h > 23 || mm < 0 || mm > 59) return null;
+          if (ap) {
+            var isPm = /^p/i.test(ap);
+            if (h === 12) h = isPm ? 12 : 0;
+            else if (isPm && h < 12) h += 12;
+          } else if (h >= 1 && h <= 12) {
+            if (role === 'start') {
+              if (h === 12) h = 0;
+              else if (h >= 6) h += 12;
+            } else if (role === 'end') {
+              if (h === 12) h = 12;
+            }
+          }
+          return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm;
+        }
+
+        // Sleep time range: "sleep 11:30 to 7", "slept 11:30 pm to 7 am", "slept from 12:15 am to 7:45 am"
+        if (/\b(slept|sleep|sleeping|bedtime|went to bed|woke up|wake up|awake)\b/.test(s)) {
+          var normT = s.replace(/\b(a\.?m\.?)\b/g, 'am').replace(/\b(p\.?m\.?)\b/g, 'pm').replace(/\bmidnight\b/g, '12:00 am').replace(/\bnoon\b/g, '12:00 pm');
+          var rm = normT.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:to|until|till|-|–)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/);
+          if (rm) {
+            var st = parseClock(rm[1], rm[2], rm[3], 'start');
+            var en = parseClock(rm[4], rm[5], rm[6], 'end');
+            if (st && en) return { k: 'sleepTime', start: st, end: en };
+          }
+          // Wake-up time: "woke up at 7 am", "wake up 6:45", "woke up now"
+          if (/\b(woke up|wake up|woke|awake)\b/.test(normT)) {
+            var wm = normT.match(/(?:at\s+|up\s+|awake\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/);
+            if (wm) {
+              var wt = parseClock(wm[1], wm[2], wm[3], 'end');
+              if (wt) return { k: 'sleepEnd', t: wt };
+            }
+            return { k: 'sleepEnd', t: 'NOW' };
+          }
+          // Sleep start: "slept at 11:30 pm", "went to bed at 12:15", "going to sleep", "sleeping now"
+          var sm = normT.match(/(?:at\s+|sleep\s+|slept\s+|bed\s+|bedtime\s+)(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/);
+          if (sm) {
+            var bt = parseClock(sm[1], sm[2], sm[3], 'start');
+            if (bt) return { k: 'sleepStart', t: bt };
+          }
+          if (/\b(going to sleep|sleeping now|going to bed|bedtime|slept now|sleep now)\b/.test(normT)) {
+            return { k: 'sleepStart', t: 'NOW' };
+          }
           if (/\b(short|bad|badly|poor|poorly|less|late)\b/.test(s)) return { k: 'sleep', v: 'Short' };
           if (/\b(okay|ok|fine|average|alright)\b/.test(s)) return { k: 'sleep', v: 'Okay' };
           if (/\b(rested|good|well|great|full)\b/.test(s)) return { k: 'sleep', v: 'Rested' };
@@ -2515,10 +2736,16 @@
       return list.map(function (a) {
         var t = a.k === 'water' ? 'water ' + a.ml + ' ml'
           : a.k === 'waterGoal' ? 'water goal'
+          : a.k === 'protein' ? a.g + ' grams protein'
+          : a.k === 'calories' ? a.kcal + ' calories'
+          : a.k === 'supplement' ? (a.name === 'all' ? 'supplements' : a.name)
           : a.k === 'gym' ? 'gym ' + a.min + ' minutes' + (a.split ? ' ' + a.split : '')
           : a.k === 'sport' ? a.sport + ' ' + a.min + ' minutes'
           : a.k === 'food' ? 'outside food, ' + a.item
           : a.k === 'weight' ? 'weight ' + a.kg + ' kg'
+          : a.k === 'sleepTime' ? 'sleep ' + a.start + ' to ' + a.end
+          : a.k === 'sleepStart' ? 'bedtime ' + (a.t === 'NOW' ? 'now' : a.t)
+          : a.k === 'sleepEnd' ? 'wake-up ' + (a.t === 'NOW' ? 'now' : a.t)
           : a.k === 'sleep' ? 'sleep ' + a.v
           : a.k === 'cat' ? 'CAT reading'
           : a.k === 'speak' ? 'speaking practice'
@@ -2597,6 +2824,20 @@ function handle_(e) {
         const minOk = min >= 1 && min <= 600;
         if (a.k === 'water' && a.ml > 0 && a.ml <= 5000) ensureDay(iso).waterMl += Math.round(a.ml);
         else if (a.k === 'waterGoal') ensureDay(iso).waterMl = Math.max(2500, ensureDay(iso).waterMl);
+        else if (a.k === 'protein' && a.g > 0 && a.g <= 500) ensureDay(iso).proteinG += Math.round(a.g);
+        else if (a.k === 'calories' && a.kcal >= 10 && a.kcal <= 10000) ensureDay(iso).caloriesKcal += Math.round(a.kcal);
+        else if (a.k === 'supplement' && a.name) {
+          const td = ensureDay(iso);
+          const sups = (state.routines && state.routines.supplements) || [];
+          if (a.name === 'all') {
+            sups.forEach(s => { td.supplementsDone[s.id] = true; });
+          } else {
+            const q = String(a.name).toLowerCase();
+            const hit = sups.find(s => s.name.toLowerCase().includes(q) || q.includes(s.name.toLowerCase()));
+            if (hit) { td.supplementsDone[hit.id] = true; a = { ...a, name: hit.name }; }
+            else { td.notes.push({ id, text: `Supplement: ${a.name}` }); }
+          }
+        }
         else if (a.k === 'gym' && minOk) ensureDay(iso).gym.push({ id, split: GYM_SPLITS.includes(a.split) ? a.split : '', duration: min });
         else if (a.k === 'sport' && minOk && a.sport) {
           const name = String(a.sport).slice(0, 40);
@@ -2606,6 +2847,30 @@ function handle_(e) {
         }
         else if (a.k === 'food' && a.item) ensureDay(iso).outsideFood.push({ id, item: String(a.item), source: String(a.source || 'Restaurant') });
         else if (a.k === 'weight' && a.kg >= 30 && a.kg <= 200) setWeight(iso, Number(a.kg));
+        else if (a.k === 'sleepTime' && a.start && a.end) {
+          const td = ensureDay(iso);
+          td.sleepStart = String(a.start);
+          td.sleepEnd = String(a.end);
+        }
+        else if (a.k === 'sleepStart' && a.t) {
+          const dt = new Date(item.ts);
+          const resolved = a.t === 'NOW' ? `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}` : String(a.t);
+          ensureDay(iso).sleepStart = resolved;
+        }
+        else if (a.k === 'sleepEnd' && a.t) {
+          const dt = new Date(item.ts);
+          const resolved = a.t === 'NOW' ? `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}` : String(a.t);
+          const td = ensureDay(iso);
+          if (!td.sleepStart) {
+            const prevIso = shiftIsoDate(iso, -1);
+            const prev = state.days[prevIso];
+            if (prev && prev.sleepStart && !prev.sleepEnd) {
+              td.sleepStart = prev.sleepStart;
+              prev.sleepStart = '';
+            }
+          }
+          td.sleepEnd = resolved;
+        }
         else if (a.k === 'sleep' && ['Rested', 'Okay', 'Short'].includes(a.v)) ensureDay(iso).sleep = a.v;
         else if (a.k === 'cat') ensureDay(iso).catPrep.prepared = true;
         else if (a.k === 'speak') {
@@ -2734,7 +2999,7 @@ function handle_(e) {
       const anyHabit = d.habits && Object.values(d.habits).some(Boolean);
       const anyCat = !!(d.catPrep && (d.catPrep.prepared || d.catPrep.note));
       const anyPr = Array.isArray(d.priorities) && d.priorities.some(p => p.done);
-      return !!(anyHabit || anyCat || anyPr || (d.gym && d.gym.length) || (d.sports && d.sports.length) || (d.outsideFood && d.outsideFood.length) || (d.notes && d.notes.length) || (d.waterMl > 0) || d.sleep || d.mood > 0 || d.energy > 0 || d.focusMinutes > 0);
+      return !!(anyHabit || anyCat || anyPr || (d.gym && d.gym.length) || (d.sports && d.sports.length) || (d.outsideFood && d.outsideFood.length) || (d.notes && d.notes.length) || (d.waterMl > 0) || d.sleep || d.sleepStart || d.sleepEnd || d.proteinG > 0 || d.caloriesKcal > 0 || d.mood > 0 || d.energy > 0 || d.focusMinutes > 0);
     }
 
     function countLoggedDays() { return Object.values(state.days).filter(isDayLogged).length; }
@@ -3140,11 +3405,119 @@ function handle_(e) {
         : 'px-3.5 min-h-[36px] rounded-full bg-[color:var(--accent-sage-soft)] text-sage text-xs font-medium shrink-0 whitespace-nowrap transition';
       hitBtn.textContent = day.waterMl >= 2500 ? '2.5L+ Hit ✓' : 'Mark 2.5L+';
       document.getElementById('clearWaterBtn').classList.toggle('hidden', !(day.waterMl > 0));
-      document.querySelectorAll('.sleep-chip').forEach(b => {
-        b.className = b.dataset.sleep === day.sleep
-          ? 'sleep-chip px-3 min-h-[36px] rounded-full text-xs btn-primary whitespace-nowrap'
-          : 'sleep-chip px-3 min-h-[36px] rounded-full text-xs btn-subtle whitespace-nowrap';
+      const sStartEl = document.getElementById('sleepStartInput');
+      const sEndEl = document.getElementById('sleepEndInput');
+      if (sStartEl) sStartEl.value = day.sleepStart || '';
+      if (sEndEl) sEndEl.value = day.sleepEnd || '';
+      const sMins = computeSleepMinutes(day.sleepStart, day.sleepEnd);
+      const sBadge = document.getElementById('sleepDurationBadge');
+      if (sBadge) {
+        if (sMins > 0) {
+          sBadge.textContent = formatSleepDuration(sMins);
+          sBadge.className = sMins >= 420 ? 'font-semibold text-sage tabular-nums' : 'font-semibold text-clay tabular-nums';
+        } else if (day.sleepStart) {
+          sBadge.textContent = `Slept ${formatTime12h(day.sleepStart)}`;
+          sBadge.className = 'font-medium text-sec tabular-nums';
+        } else if (day.sleepEnd) {
+          sBadge.textContent = `Woke ${formatTime12h(day.sleepEnd)}`;
+          sBadge.className = 'font-medium text-sec tabular-nums';
+        } else {
+          sBadge.textContent = 'Not logged';
+          sBadge.className = 'font-medium text-mut tabular-nums';
+        }
+      }
+      const clrSleepBtn = document.getElementById('clearSleepBtn');
+      if (clrSleepBtn) clrSleepBtn.classList.toggle('hidden', !(day.sleepStart || day.sleepEnd));
+
+      // OPTIONAL MODULE: Protein & Calories (target-free running totals)
+      const nutCard = document.getElementById('todayNutritionCard');
+      nutCard.classList.toggle('hidden', !modOn('nutrition'));
+      if (modOn('nutrition')) {
+        document.getElementById('todayProteinTotal').textContent = `${day.proteinG || 0}g`;
+        document.getElementById('todayCaloriesTotal').textContent = `${(day.caloriesKcal || 0).toLocaleString()} kcal`;
+        document.getElementById('clearNutritionBtn').classList.toggle('hidden', !(day.proteinG || day.caloriesKcal));
+      }
+
+      // Active Goals on Today (does NOT count toward Daily Ring)
+      const activeGoals = state.goals.filter(g => !g.completedAt);
+      const gCard = document.getElementById('todayGoalsCard');
+      gCard.classList.toggle('hidden', !activeGoals.length);
+      if (activeGoals.length) {
+        const showMs = modOn('milestones');
+        const gList = document.getElementById('todayGoalsList');
+        gList.innerHTML = activeGoals.map(g => {
+          const touched = g.sessionDates.includes(iso);
+          let countdown = '';
+          if (showMs && g.targetDate) {
+            const left = diffIsoDays(todayIso(), g.targetDate);
+            countdown = left >= 0 ? `<span class="text-[11px] text-accent font-medium">· ${left === 0 ? 'Today' : `${left}d left`}</span>` : '';
+          }
+          return `<div class="py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-sm font-medium truncate">${escapeHtml(g.title)}</p>
+              <p class="text-[11px] text-mut mt-0.5">${escapeHtml(g.type)} ${countdown}</p>
+            </div>
+            <button type="button" data-today-goal="${g.id}" class="px-3.5 min-h-[34px] rounded-full text-xs font-semibold shrink-0 whitespace-nowrap transition ${touched ? 'btn-primary' : 'btn-subtle'}">${touched ? 'Done today ✓' : 'Showed up'}</button>
+          </div>`;
+        }).join('');
+        gList.querySelectorAll('[data-today-goal]').forEach(b => b.addEventListener('click', () => {
+          const g = state.goals.find(x => x.id === b.dataset.todayGoal);
+          if (!g) return;
+          if (g.sessionDates.includes(iso)) g.sessionDates = g.sessionDates.filter(d => d !== iso);
+          else g.sessionDates.push(iso);
+          saveState(); renderToday();
+          showToast(g.sessionDates.includes(iso) ? `Logged ${g.title} ✓` : 'Removed today’s check-in');
+        }));
+      }
+
+      // Recorded Today Unified Feed (everything recorded on `iso`)
+      const recTitle = document.getElementById('todayRecordedTitle');
+      recTitle.textContent = iso === todayIso() ? 'Recorded Today' : `Recorded on ${formatIsoCompact(iso)}`;
+      const recItems = [];
+      (day.gym || []).forEach(g => recItems.push({ tag: 'Gym', col: 'text-sage', text: `${g.split || 'Gym'} · ${g.duration}m`, del: () => deleteWithUndo('Gym removed', () => { const d = state.days[iso]; if (d) d.gym = d.gym.filter(x => x.id !== g.id); }) }));
+      (day.sports || []).forEach(sp => recItems.push({ tag: 'Sport', col: 'text-accent', text: `${sp.sport} · ${sp.duration}m`, del: () => deleteWithUndo('Sport removed', () => { const d = state.days[iso]; if (d) d.sports = d.sports.filter(x => x.id !== sp.id); }) }));
+      (day.outsideFood || []).forEach(f => recItems.push({ tag: 'Food', col: 'text-clay', text: `${f.item} · ${f.source}`, del: () => deleteWithUndo('Food removed', () => { const d = state.days[iso]; if (d) d.outsideFood = d.outsideFood.filter(x => x.id !== f.id); }) }));
+      const wEntry = state.weights.find(w => w.date === iso);
+      if (wEntry) recItems.push({ tag: 'Weight', col: 'text-accent', text: `${wEntry.kg} kg`, del: () => deleteWithUndo('Weight removed', () => { state.weights = state.weights.filter(w => w.date !== iso); }) });
+      if (day.sleepStart || day.sleepEnd) recItems.push({ tag: 'Sleep', col: 'text-sage', text: formatSleepSummary(day) });
+      if (day.proteinG > 0 || day.caloriesKcal > 0) {
+        const parts = [];
+        if (day.proteinG > 0) parts.push(`${day.proteinG}g protein`);
+        if (day.caloriesKcal > 0) parts.push(`${day.caloriesKcal.toLocaleString()} kcal`);
+        recItems.push({ tag: 'Nutrition', col: 'text-accent', text: parts.join(' · ') });
+      }
+      const takenSups = (state.routines?.supplements || []).filter(s => day.supplementsDone?.[s.id]).map(s => s.name);
+      if (takenSups.length) recItems.push({ tag: 'Supplements', col: 'text-sage', text: takenSups.join(', ') });
+      if ((day.focusMinutes || 0) > 0) recItems.push({ tag: 'Focus', col: 'text-accent', text: `${day.focusMinutes} min deep work` });
+      state.goals.filter(g => g.sessionDates.includes(iso)).forEach(g => recItems.push({ tag: g.type, col: 'text-sage', text: g.title }));
+      const daySpeaks = state.speakSessions.filter(s => s.date === iso);
+      daySpeaks.forEach(s => recItems.push({ tag: 'Speak', col: 'text-clay', text: `${s.duration || '2 min'}${s.rating ? ` · ${s.rating}/5` : ''} — ${s.prompt}`, audioId: s.hasAudio ? s.id : '' }));
+      (day.notes || []).forEach(n => recItems.push({ tag: 'Note', col: 'text-sec', text: n.text, del: () => deleteWithUndo('Note removed', () => { const d = state.days[iso]; if (d && d.notes) d.notes = d.notes.filter(x => x.id !== n.id); }) }));
+
+      document.getElementById('todayRecordedCount').textContent = `${recItems.length} item${recItems.length === 1 ? '' : 's'}`;
+      const recListEl = document.getElementById('todayRecordedList');
+      recListEl.innerHTML = recItems.length ? recItems.map((it, idx) => `
+        <div class="py-2.5 space-y-1.5 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 leading-relaxed"><span class="font-semibold ${it.col} mr-1.5">${escapeHtml(it.tag)}</span><span class="text-sec">${escapeHtml(it.text)}</span></div>
+            ${it.del ? `<button type="button" data-del-rec="${idx}" class="w-7 h-7 rounded-full flex items-center justify-center text-mut hover:text-clay shrink-0" aria-label="Remove item"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ''}
+          </div>
+          ${it.audioId ? `<div data-today-audio="${it.audioId}" class="pt-0.5"></div>` : ''}
+        </div>`).join('') : `<p class="text-xs text-mut py-1">Anything you log across Fitness, Speak, Growth, or Siri for this day appears here.</p>`;
+      recListEl.querySelectorAll('[data-del-rec]').forEach(b => b.addEventListener('click', () => {
+        const it = recItems[Number(b.dataset.delRec)];
+        if (it && it.del) it.del();
+      }));
+      recItems.filter(it => it.audioId).forEach(it => {
+        getAudioClip(it.audioId).then(blob => {
+          const slot = recListEl.querySelector(`[data-today-audio="${it.audioId}"]`);
+          if (!slot || !blob) return;
+          const url = URL.createObjectURL(blob);
+          activeInlineAudioUrls.push(url);
+          slot.innerHTML = `<audio controls preload="metadata" class="audio-inline" src="${url}"></audio>`;
+        });
       });
+
       refreshIcons();
     }
 
@@ -3938,7 +4311,8 @@ function handle_(e) {
       { id: 'speak', label: 'Speak', noun: 'days you spoke', test: d => !!d.habits?.h_speak },
       { id: 'move', label: 'Move', noun: 'days you moved', test: d => !!(d.gym?.length || d.sports?.length) },
       { id: 'cat', label: 'CAT', noun: 'days you read for CAT', test: d => !!d.catPrep?.prepared },
-      { id: 'water', label: 'Water', noun: 'days you hit 2.5 L', test: d => d.waterMl >= 2500 }
+      { id: 'water', label: 'Water', noun: 'days you hit 2.5 L', test: d => d.waterMl >= 2500 },
+      { id: 'sleep', label: 'Sleep 7h+', noun: 'nights with 7h+ sleep', test: d => computeSleepMinutes(d.sleepStart, d.sleepEnd) >= 420 }
     ];
 
     function completedTrendYears() {
@@ -3989,7 +4363,7 @@ function handle_(e) {
       if (d.gym?.length || d.sports?.length) tags.push('Move');
       if (d.catPrep?.prepared) tags.push('CAT');
       if ((d.waterMl || 0) > 0) tags.push(`${(d.waterMl / 1000).toFixed(1)} L`);
-      if (d.sleepHrs) tags.push(`${d.sleepHrs}h sleep`);
+      const sMin = computeSleepMinutes(d.sleepStart, d.sleepEnd); if (sMin > 0) tags.push(`${formatSleepDuration(sMin)} sleep`);
       return tags.length ? tags.join(' · ') : 'Showed up';
     }
 
@@ -4096,6 +4470,55 @@ function handle_(e) {
       box.querySelectorAll('[data-trend-metric]').forEach(b => b.addEventListener('click', () => { trendMetric = b.dataset.trendMetric; renderLifeMap(); }));
       const pyBtn = document.getElementById('toggleTrendPyBtn');
       if (pyBtn) pyBtn.addEventListener('click', () => { trendComparePy = !trendComparePy; renderLifeMap(); });
+    }
+
+    function renderSleepTrendsSvg(anchorIso) {
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const k = shiftIsoDate(anchorIso, -i);
+        const d = state.days[k] || {};
+        const mins = computeSleepMinutes(d.sleepStart, d.sleepEnd);
+        const hrs = mins > 0 ? +(mins / 60).toFixed(2) : 0;
+        const dt = parseIsoDate(k);
+        const label = dt.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 3);
+        days.push({ k, label, mins, hrs, start: d.sleepStart || '', end: d.sleepEnd || '' });
+      }
+      const logged = days.filter(x => x.mins > 0);
+      const avgMins = logged.length ? Math.round(logged.reduce((s, x) => s + x.mins, 0) / logged.length) : 0;
+      const badge = document.getElementById('lifeSleepAvgBadge');
+      const sub = document.getElementById('lifeSleepSummarySub');
+      if (badge) badge.textContent = avgMins ? `Avg ${formatSleepDuration(avgMins)}` : '—';
+      if (sub) {
+        if (logged.length) {
+          const latest = logged[logged.length - 1];
+          sub.textContent = `${logged.length}/7 nights logged · Latest: ${formatTime12h(latest.start)} → ${formatTime12h(latest.end)} (${formatSleepDuration(latest.mins)})`;
+        } else {
+          sub.textContent = 'Log Slept & Woke up times on Today or via Siri to see your 7-day trend.';
+        }
+      }
+      if (!logged.length) {
+        return `<div class="h-full flex items-center justify-center text-xs text-mut paper-soft rounded-2xl p-4 text-center">No sleep times logged in the last 7 days yet.</div>`;
+      }
+      const W = 340, H = 160, L = 26, R = 10, T = 18, B = 24, plotH = H - T - B, plotW = W - L - R;
+      const maxH = Math.max(10, Math.ceil(Math.max(...days.map(x => x.hrs)) + 0.5));
+      const y = h => T + plotH - (h / maxH) * plotH;
+      const step = plotW / 7, bw = 22;
+      const grid = [0, 4, 7.5, 10].filter(v => v <= maxH).map(v => {
+        const dash = v === 7.5 ? ' stroke-dasharray="3 3"' : '';
+        const col = v === 7.5 ? 'var(--accent-sage)' : 'var(--chart-grid)';
+        return `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${col}" stroke-width="1"${dash}/><text x="${L - 5}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end" fill="${v === 7.5 ? 'var(--accent-sage)' : 'var(--chart-tick)'}" font-size="9.5">${v}h</text>`;
+      }).join('');
+      const bars = days.map((x, i) => {
+        const cx = L + i * step + step / 2;
+        const barH = x.hrs > 0 ? Math.max(3, y(0) - y(x.hrs)) : 0;
+        const fill = x.hrs >= 7 ? 'var(--accent-sage)' : 'var(--accent-clay)';
+        return `<g>
+          ${x.hrs > 0 ? `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y(x.hrs).toFixed(1)}" width="${bw}" height="${barH.toFixed(1)}" rx="5" fill="${fill}" opacity="0.88" />
+          <text x="${cx.toFixed(1)}" y="${(y(x.hrs) - 4).toFixed(1)}" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5" font-weight="600">${x.hrs.toFixed(1)}h</text>` : `<line x1="${(cx - 6).toFixed(1)}" x2="${(cx + 6).toFixed(1)}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="var(--chart-grid)" stroke-width="2" />`}
+          <text x="${cx.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--chart-tick)" font-size="10">${x.label}</text>
+        </g>`;
+      }).join('');
+      return `<svg viewBox="0 0 ${W} ${H}" class="w-full h-full mx-auto" style="max-width:520px">${grid}${bars}</svg>`;
     }
 
     // ==================== RENDER: LIFE (NOTEBOOK + YEAR & TRENDS) ====================
@@ -4208,6 +4631,51 @@ function handle_(e) {
         mapEl.innerHTML = cells.join('');
         mapEl.querySelectorAll('[data-inspect-day]').forEach(c => c.addEventListener('click', () => openDayInspectorModal(c.dataset.inspectDay)));
 
+        // This Week at a Glance (Mon-Sun of state.activeDate)
+        const wkStart = getWeekStartIso(state.activeDate);
+        const wkDates = Array.from({ length: 7 }, (_, i) => shiftIsoDate(wkStart, i));
+        let wkMove = 0, wkWater = 0, wkSpeak = 0, wkSleepSum = 0, wkSleepCnt = 0, wkHome = 0, wkTracked = 0;
+        wkDates.forEach(k => {
+          const d = state.days[k] || {};
+          if ((d.gym && d.gym.length) || (d.sports && d.sports.length)) wkMove++;
+          if ((d.waterMl || 0) >= 2500) wkWater++;
+          if (d.habits?.h_speak) wkSpeak++;
+          const sm = computeSleepMinutes(d.sleepStart, d.sleepEnd);
+          if (sm > 0) { wkSleepSum += sm; wkSleepCnt++; }
+          if (k <= todayIso()) {
+            wkTracked++;
+            if (!(d.outsideFood && d.outsideFood.length)) wkHome++;
+          }
+        });
+        document.getElementById('lifeWeekRangeLabel').textContent = `${formatIsoCompact(wkDates[0])} – ${formatIsoCompact(wkDates[6])}`;
+        const wkCards = [
+          { l: 'Move', v: `${wkMove}/4`, col: 'text-sage' },
+          { l: 'Avg Sleep', v: wkSleepCnt ? formatSleepDuration(Math.round(wkSleepSum / wkSleepCnt)) : '—', col: 'text-accent' },
+          { l: 'Speak', v: `${wkSpeak}d`, col: 'text-clay' },
+          { l: 'Water 2.5L+', v: `${wkWater}/7`, col: 'text-sage' },
+          { l: 'Home Food', v: wkTracked ? `${Math.round((wkHome / wkTracked) * 100)}%` : '—', col: 'text-accent' }
+        ];
+        document.getElementById('lifeWeekGlanceGrid').innerHTML = wkCards.map(c => `<div class="paper-soft rounded-2xl p-3"><p class="text-[11px] text-sec">${c.l}</p><p class="font-editorial text-xl font-medium mt-0.5 ${c.col} tabular-nums">${c.v}</p></div>`).join('');
+
+        // Sleep Trends (Last 7 Days) + Weekday vs Weekend Split
+        document.getElementById('lifeSleepChartWrap').innerHTML = renderSleepTrendsSvg(state.activeDate);
+        let wdSum = 0, wdCnt = 0, weSum = 0, weCnt = 0;
+        daysArr.forEach(([k, d]) => {
+          const sm = computeSleepMinutes(d.sleepStart, d.sleepEnd);
+          if (sm > 0) {
+            const dow = parseIsoDate(k).getDay();
+            if (dow === 0 || dow === 6) { weSum += sm; weCnt++; }
+            else { wdSum += sm; wdCnt++; }
+          }
+        });
+        const splitEl = document.getElementById('lifeSleepSplitLine');
+        if (wdCnt > 0 || weCnt > 0) {
+          splitEl.classList.remove('hidden');
+          splitEl.textContent = `${year} avg · Weekdays: ${wdCnt ? formatSleepDuration(Math.round(wdSum / wdCnt)) : '—'} · Weekends: ${weCnt ? formatSleepDuration(Math.round(weSum / weCnt)) : '—'}`;
+        } else {
+          splitEl.classList.add('hidden');
+        }
+
         // Optional Mood & Energy Weekly Chart
         const moodChartCard = document.getElementById('lifeMoodChartCard');
         moodChartCard.classList.toggle('hidden', !modOn('moodEnergy'));
@@ -4271,7 +4739,8 @@ function handle_(e) {
       { key: 'moodEnergy', title: 'Mood & Energy (1–5)', desc: 'Quick daily check-in on Today + 7-day trend chart in Life.' },
       { key: 'notebook', title: 'Notebook', desc: 'Clean searchable notes, daily gratitude, and bookmarked sayings in Life.' },
       { key: 'milestones', title: 'Goal Countdowns & Milestones', desc: 'Days-left countdowns and checkable sub-milestones on your Goals & Shelf.' },
-      { key: 'trends', title: 'Monthly Trends & PY / YTD', desc: 'Live 12-month habit chart in Life, plus Prior Year (PY) & YTD comparisons once 2028 starts.' }
+      { key: 'trends', title: 'Monthly Trends & PY / YTD', desc: 'Live 12-month habit chart in Life, plus Prior Year (PY) & YTD comparisons once 2028 starts.' },
+      { key: 'nutrition', title: 'Protein & Calories', desc: 'Target-free daily protein (g) and calorie (kcal) totals on Today & via Siri.' }
     ];
 
     function renderSync() {
@@ -4541,7 +5010,7 @@ function handle_(e) {
           <div class="paper-soft rounded-2xl p-4"><span class="text-xs text-mut block">Gym &amp; Sports</span><span class="font-medium">${escapeHtml(moveText)}</span></div>
           <div class="paper-soft rounded-2xl p-4"><span class="text-xs text-mut block">Outside Food</span><span class="font-medium">${(d.outsideFood || []).map(f => escapeHtml(f.item)).join(', ') || 'Clean home day'}</span></div>
           ${isCatOn(iso) ? `<div class="paper-soft rounded-2xl p-4"><span class="text-xs text-mut block">CAT Reading</span><span class="font-medium">${d.catPrep?.prepared ? 'Read ✓' : 'Not logged'}</span></div>` : ''}
-          <div class="paper-soft rounded-2xl p-4"><span class="text-xs text-mut block">Water &amp; Sleep</span><span class="font-medium">${((d.waterMl || 0) / 1000).toFixed(2)}L · ${escapeHtml(d.sleep || '—')}</span></div>
+          <div class="paper-soft rounded-2xl p-4"><span class="text-xs text-mut block">Water &amp; Sleep</span><span class="font-medium">${((d.waterMl || 0) / 1000).toFixed(2)}L · ${escapeHtml(formatSleepSummary(d))}</span></div>
           <button id="jumpBackfillBtn" class="w-full py-3.5 rounded-full btn-primary text-sm">Open ${iso} in Today to Backfill</button>
         </div>`);
       document.getElementById('jumpBackfillBtn').addEventListener('click', () => { state.activeDate = iso; saveState(); closeModal(); switchTab('today'); });
@@ -4752,7 +5221,65 @@ function handle_(e) {
         else showToast('2.5L+ already hit — tap Clear to reset');
       });
       document.getElementById('clearWaterBtn').addEventListener('click', () => { ensureDay(state.activeDate).waterMl = 0; saveState(); renderToday(); showToast('Hydration cleared'); });
-      document.querySelectorAll('.sleep-chip').forEach(b => b.addEventListener('click', () => { const d = ensureDay(state.activeDate); d.sleep = d.sleep === b.dataset.sleep ? '' : b.dataset.sleep; saveState(); renderToday(); }));
+      document.getElementById('sleepStartInput').addEventListener('change', e => {
+        ensureDay(state.activeDate).sleepStart = e.target.value || '';
+        saveState(); renderToday();
+      });
+      document.getElementById('sleepEndInput').addEventListener('change', e => {
+        const d = ensureDay(state.activeDate);
+        d.sleepEnd = e.target.value || '';
+        saveState(); renderToday();
+      });
+      document.getElementById('clearSleepBtn').addEventListener('click', () => {
+        const d = ensureDay(state.activeDate);
+        d.sleepStart = ''; d.sleepEnd = ''; d.sleep = '';
+        saveState(); renderToday(); showToast('Sleep cleared');
+      });
+      const nowHHMM = () => { const n = new Date(); return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`; };
+      document.getElementById('sleepStartNowBtn').addEventListener('click', () => {
+        ensureDay(state.activeDate).sleepStart = nowHHMM();
+        saveState(); renderToday(); showToast('Bedtime stamped ✓');
+      });
+      document.getElementById('sleepEndNowBtn').addEventListener('click', () => {
+        const d = ensureDay(state.activeDate);
+        if (!d.sleepStart) {
+          const prevIso = shiftIsoDate(state.activeDate, -1);
+          const prev = state.days[prevIso];
+          if (prev && prev.sleepStart && !prev.sleepEnd) { d.sleepStart = prev.sleepStart; prev.sleepStart = ''; }
+        }
+        d.sleepEnd = nowHHMM();
+        saveState(); renderToday(); showToast('Wake-up stamped ✓');
+      });
+      document.querySelectorAll('[data-add-protein]').forEach(b => b.addEventListener('click', () => {
+        const g = Number(b.dataset.addProtein) || 0;
+        ensureDay(state.activeDate).proteinG += g;
+        saveState(); renderToday(); showToast(`+${g}g protein ✓`);
+      }));
+      document.getElementById('addCustomProteinBtn').addEventListener('click', () => {
+        const inp = document.getElementById('customProteinInput');
+        const g = Math.round(Number(inp.value) || 0);
+        if (g <= 0 || g > 500) return showToast('Enter grams (1–500)');
+        ensureDay(state.activeDate).proteinG += g;
+        inp.value = ''; saveState(); renderToday(); showToast(`+${g}g protein ✓`);
+      });
+      document.querySelectorAll('[data-add-cal]').forEach(b => b.addEventListener('click', () => {
+        const c = Number(b.dataset.addCal) || 0;
+        ensureDay(state.activeDate).caloriesKcal += c;
+        saveState(); renderToday(); showToast(`+${c} kcal ✓`);
+      }));
+      document.getElementById('addCustomCalBtn').addEventListener('click', () => {
+        const inp = document.getElementById('customCalInput');
+        const c = Math.round(Number(inp.value) || 0);
+        if (c <= 0 || c > 10000) return showToast('Enter calories (1–10000)');
+        ensureDay(state.activeDate).caloriesKcal += c;
+        inp.value = ''; saveState(); renderToday(); showToast(`+${c} kcal ✓`);
+      });
+      document.getElementById('clearNutritionBtn').addEventListener('click', () => {
+        const d = ensureDay(state.activeDate);
+        d.proteinG = 0; d.caloriesKcal = 0;
+        saveState(); renderToday(); showToast('Nutrition cleared');
+      });
+      document.getElementById('todayManageGoalsBtn').addEventListener('click', () => switchTab('growth'));
 
       // Speak Studio
       document.getElementById('recordAudioToggle').addEventListener('change', () => { if (activeTab === 'speak') renderSpeak(); });
@@ -4900,12 +5427,12 @@ function handle_(e) {
       document.getElementById('exportCsvBtn').addEventListener('click', () => {
         if (previewBlocked()) return;
         const weightBy = Object.fromEntries(state.weights.map(w => [w.date, w.kg]));
-        const rows = [['Date', 'Water_mL', 'Sleep', 'Mood', 'Energy', 'Focus_Min', ...state.habits.map(h => h.name), 'Speak_Sessions', 'Gym', 'Sports', 'OutsideFood', 'Weight_kg', 'CAT_Read', 'Books_Courses', 'Notes', 'Busy_Season']];
+        const rows = [['Date', 'Water_mL', 'Sleep_Start', 'Sleep_End', 'Sleep_Hrs', 'Protein_g', 'Calories_kcal', 'Mood', 'Energy', 'Focus_Min', ...state.habits.map(h => h.name), 'Speak_Sessions', 'Gym', 'Sports', 'OutsideFood', 'Weight_kg', 'CAT_Read', 'Books_Courses', 'Notes', 'Busy_Season']];
         const dates = new Set([...Object.keys(state.days).filter(k => isDayLogged(state.days[k])), ...Object.keys(weightBy), ...state.speakSessions.map(x => x.date), ...state.goals.flatMap(g => g.sessionDates)]);
         [...dates].sort().forEach(k => {
           const d = state.days[k] || { habits: {}, gym: [], sports: [], outsideFood: [], notes: [], catPrep: {} };
           rows.push([
-            k, d.waterMl || 0, d.sleep || '', d.mood || '', d.energy || '', d.focusMinutes || 0,
+            k, d.waterMl || 0, d.sleepStart || '', d.sleepEnd || '', computeSleepMinutes(d.sleepStart, d.sleepEnd) ? (computeSleepMinutes(d.sleepStart, d.sleepEnd) / 60).toFixed(2) : '', d.proteinG || 0, d.caloriesKcal || 0, d.mood || '', d.energy || '', d.focusMinutes || 0,
             ...state.habits.map(h => d.habits[h.id] ? 'Yes' : 'No'),
             state.speakSessions.filter(x => x.date === k).length,
             d.gym.map(g => formatGymLabel(g)).join('; '),
